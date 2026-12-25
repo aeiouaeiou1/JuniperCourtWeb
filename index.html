@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102929">
+<title>Juniper Court</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23102e2b'/%3E%3Cpath fill='%23ffbf70' d='M24 5 12 22h5L8 34h13v7h6v-7h13l-9-12h5z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body,#stage,#park,#cover{position:absolute;inset:0;width:100%;height:100%;margin:0}
+[hidden]{display:none!important}html,body{overflow:hidden;background:#0a2022;color:#fff3d2;font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+#park{display:block;background:#09191d;outline:0;touch-action:none}
+#cover{isolation:isolate;background:#113638;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:5vh 7.4vw 9vh}
+#cover:before,#cover:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#cover:before{background:url(Build/804b4087519ce94c47d22b8805587a95.svg) no-repeat 68% 57% / cover}
+#cover:after{background:linear-gradient(90deg,rgba(5,27,29,.97),rgba(8,33,35,.85) 25%,rgba(9,34,36,.17) 57%,transparent 78%),linear-gradient(0deg,rgba(6,26,28,.77),transparent 23%)}
+h1{font:900 clamp(68px,min(10.1vw,16vh),177px)/.84 Georgia,"Times New Roman",serif;letter-spacing:-.075em;position:relative;margin:.12em 0 .31em -.052em;text-shadow:0 .045em 0 #102a29}
+h1 span{display:block;color:#ffbf70}
+.eyebrow{display:flex;align-items:center;gap:13px;font-weight:750;font-size:clamp(10px,1.05vw,14px);text-transform:uppercase;letter-spacing:.29em}
+.eyebrow:after{content:"";height:1px;width:58px;background:#f0c78d;opacity:.64}
+.eyebrow svg{width:37px;color:#ffbe71}
+button{border:0;cursor:pointer;font:inherit;color:inherit;transition:background-color .18s,transform .18s}
+button:focus-visible,a:focus-visible{outline:3px solid #fff3d2;outline-offset:5px}
+#actions{display:flex;flex-wrap:wrap;max-width:min(45vw,550px);gap:15px 22px;align-items:center;min-height:65px}
+#start{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:0 32px;min-width:162px;height:57px;color:#112d2b;background:#ffbf70;box-shadow:0 4px 0 #b26a3e;border-radius:10px;font-weight:780;font-size:18px;letter-spacing:.01em}
+#start svg{width:17px}#start:enabled:hover{background:#ffda92;transform:translateY(-2px)}#start:enabled:active{transform:translateY(2px);box-shadow:none}
+#start:disabled{cursor:progress;background:transparent;color:#ffcf88;box-shadow:none;min-width:0;padding:0;height:26px;justify-content:flex-start}
+#start:disabled svg{display:none}#state{font-weight:500;font-size:14px;color:#ffefd3}
+#progress{width:min(410px,38vw);flex-basis:100%;appearance:none;border:0;border-radius:5px;height:7px;overflow:hidden;accent-color:#ffbc67;background:#ffffff30}
+#progress::-webkit-progress-bar{background:transparent}
+#progress::-webkit-progress-value{background:#ffbc67;border-radius:6px;transition:width .2s}
+#progress::-moz-progress-bar{background:#ffbc67}
+.busy #actions{width:min(410px,38vw);justify-content:space-between;gap:9px}
+.failed #state{width:100%;padding:10px;background:#162f32;border-radius:6px}
+footer{position:absolute;bottom:max(4vh,16px);left:7.4vw;right:6vw;display:flex;align-items:center;gap:2vw;font-size:13px;color:#f9ecd6}
+footer span{white-space:nowrap}kbd{display:inline-block;font:650 12px/21px "Segoe UI",system-ui,sans-serif;text-align:center;padding:0 6px;border:1px solid #ffefce7d;border-bottom-width:2px;border-radius:5px;margin:0 4px 0 0}
+footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-underline-offset:4px}
+#hint,#full{position:absolute;z-index:2;font-size:15px;border-radius:8px;background:#0c2224df}
+#hint{left:50%;bottom:14%;transform:translateX(-50%);padding:12px 22px;pointer-events:none;white-space:nowrap}
+#full{top:10px;right:12px;display:none;width:38px;height:38px;padding:9px;opacity:.48}
+#full:hover,#full:focus{opacity:1}
+.running #cover{display:none}.running:not(.locked) #full{display:block}
+@media (max-aspect-ratio:6/5){
+ #cover:before{background-position:78% 50%}#cover:after{background:linear-gradient(10deg,#0b2527 3%,#0b2527c9 42%,transparent 75%)}
+ #cover{justify-content:flex-end;padding-bottom:17vh}h1{font-size:clamp(64px,min(16vw,12.5vh),140px)}
+ #actions,.busy #actions{width:min(84vw,430px);max-width:none;gap:13px}
+ #progress{width:100%}footer{flex-wrap:wrap;gap:10px 18px}footer span:nth-of-type(4){display:none}
+}
+@media (max-width:640px){footer span:nth-of-type(3),footer span:nth-of-type(2){display:none}#start{min-width:122px;padding:0 23px;height:48px}#state{font-size:13px}}
+@media (max-height:485px){h1{font-size:15vh;margin-bottom:4vh}#start{height:38px;min-width:128px;font-size:15px}#actions{min-height:43px}.eyebrow svg{height:22px}footer{font-size:11px;bottom:12px}#cover{padding-top:2vh;padding-bottom:14vh}}
+</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="park" width="1280" height="720" tabindex="0" aria-label="Juniper Court game"></canvas>
+<div id="cover">
+  <div class="eyebrow"><svg viewBox="0 0 44 30" aria-hidden="true" fill="currentColor"><path d="M22 0 13 13h4L9 24h11v5h4v-5h11l-8-11h4zM7 11 1 20h3l-4 6h8l3-5-2-2h3zM37 11l-5 8h3l-2 2 3 5h8l-4-6h3z"/></svg>Welcome to</div>
+  <h1>Juniper <span>Court</span></h1>
+  <div id="actions">
+    <button id="start" type="button"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1 2 Q1 -1 4 1 L15 8 Q17 9 15 10 L4 17 Q1 19 1 16 Z"/></svg><span id="start-label">Play</span></button>
+    <span id="state" role="status" aria-live="polite">Desktop browser</span>
+    <progress id="progress" max="100" value="0" hidden aria-label="Loading the game"></progress>
+  </div>
+  <noscript>Enable JavaScript to play.</noscript>
+  <footer><span><kbd>W A S D</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>Tab</kbd> Inventory</span><span><kbd>Esc</kbd> Pause</span><a href="credits.html" target="_blank" rel="noopener">Audio credits</a></footer>
+</div>
+<div id="hint" hidden>Click to look around &nbsp; · &nbsp; Esc for the menu</div>
+<button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+</main>
+<script type="application/json" id="release">{"loader":"Build/bf6cecd2126d9e6709d14af555448711.loader.js","integrity":"sha256-bLgwwVbRMciw+E91lZ8tRtCZd8XYXdKdiMhpSl+Yey8=","unity":{"productName":"Juniper Court","companyName":"Juniper Court","productVersion":"1.0"},"files":[{"type":"dataUrl","file":"Build/074d20ce6754adadb9c4cd04e9710e28.bin","bytes":12582912,"sha":"074d20ce6754adadb9c4cd04e9710e28b7c707515aa56830c58b50ad18392f30"},{"type":"dataUrl","file":"Build/1a10630a3659f1b21f696b405d3dbd27.bin","bytes":12582912,"sha":"1a10630a3659f1b21f696b405d3dbd27545dbdbafafe5a8ab35dc51faf68e5a7"},{"type":"dataUrl","file":"Build/ad009d784ff34a082a3e3dd5b5e496bb.bin","bytes":12582912,"sha":"ad009d784ff34a082a3e3dd5b5e496bbbc834e3ea6726a27034153364de96465"},{"type":"dataUrl","file":"Build/52e80b8257193b3ad5b93aa3782681f1.bin","bytes":12582912,"sha":"52e80b8257193b3ad5b93aa3782681f1b226d1896077a947e7b431c4d62b0d74"},{"type":"dataUrl","file":"Build/ddef8ff42169e0c66012cd119963805b.bin","bytes":12582912,"sha":"ddef8ff42169e0c66012cd119963805b6f213c246db821cad047d6c9406cb3cc"},{"type":"dataUrl","file":"Build/db9e82690edf9e50a78538ba845b4d3e.bin","bytes":12582912,"sha":"db9e82690edf9e50a78538ba845b4d3e239e58cc66f3703fafb1adf24f2f4392"},{"type":"dataUrl","file":"Build/ab14f711708760f1e6ef1f864cfe5367.bin","bytes":12582912,"sha":"ab14f711708760f1e6ef1f864cfe53670a1b0adbe0db77e921e00703847a9791"},{"type":"dataUrl","file":"Build/8d461b2ddd390e8a81d0814148736eb3.bin","bytes":12582912,"sha":"8d461b2ddd390e8a81d0814148736eb31213db0cfd4dbad5e513739c56960491"},{"type":"dataUrl","file":"Build/a7bf44aa3d4f1cb0660b99bbea314e55.bin","bytes":12582912,"sha":"a7bf44aa3d4f1cb0660b99bbea314e55d568f8265564b0e51cc49966f9ea3659"},{"type":"dataUrl","file":"Build/7bbde6a8d1432705d32884f46be0d581.bin","bytes":12582912,"sha":"7bbde6a8d1432705d32884f46be0d58113af22feaf54a986b332f7a690f2664d"},{"type":"dataUrl","file":"Build/bcc220bea9601ace2992a0fdecc9141a.bin","bytes":12582912,"sha":"bcc220bea9601ace2992a0fdecc9141a2f60ee59afccc478ee451c60044f3266"},{"type":"dataUrl","file":"Build/e25e8e12956f0c23c372177168bc6e39.bin","bytes":12582912,"sha":"e25e8e12956f0c23c372177168bc6e39f36c02bb04de968511271c4bd378c201"},{"type":"dataUrl","file":"Build/2897c57535174d9aa1156fef318a7964.bin","bytes":5174538,"sha":"2897c57535174d9aa1156fef318a79649c6d1ef9e2b1cb4d5877fbe1bde0dbe0"},{"type":"codeUrl","file":"Build/01842aee5df48c0fbd8d119ed2c9c6cb.bin","bytes":12582912,"sha":"01842aee5df48c0fbd8d119ed2c9c6cb8dafabd945e0865eb79813e0e68c976b"},{"type":"codeUrl","file":"Build/3bbf611efce013483bd689d356265480.bin","bytes":573247,"sha":"3bbf611efce013483bd689d35626548001cb03db0f0afb0ce16e67f15961a926"},{"type":"frameworkUrl","file":"Build/96cdaf4c6b71d274969bf498c5d39e56.bin","bytes":82915,"sha":"96cdaf4c6b71d274969bf498c5d39e567fe10a275b845dc167007c8ecd411f2b"}],"expanded":{"dataUrl":183096130,"codeUrl":48870592,"frameworkUrl":365899}}</script>
+<script src="Build/758132729a8f5047ec024aea55262646.boot.js"></script>
+</body>
+</html>
