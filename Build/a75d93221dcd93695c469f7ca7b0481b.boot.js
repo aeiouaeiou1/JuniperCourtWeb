@@ -208,6 +208,7 @@ async function play(){
 // The Web player polls this each frame. A different lock ID discards only
 // the first mouse delta after a genuine release or focus change.
 let mouseWanted=false, lockId=1, lastLock=false, pendingUntil=0, captureDenied=false;
+let usingTouch=false;
 const ownsMouse=()=>document.pointerLockElement===canvas;
 const defaultHint=hint.textContent;
 function mouseUI(){
@@ -233,7 +234,8 @@ function lockFailed(){
 if(typeof canvas.requestPointerLock==='function'){
   const request=canvas.requestPointerLock.bind(canvas);
   canvas.requestPointerLock=(...args)=>{
-    if(ownsMouse() || performance.now()<pendingUntil)return;
+    // Unity can also request capture independently while processing a tap.
+    if(usingTouch || ownsMouse() || performance.now()<pendingUntil)return;
     pendingUntil=performance.now()+1500;
     try{
       const result=request(...args);
@@ -253,8 +255,9 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',lockFailed);
 function focusPlay(event){
   if(!player || failed)return;
+  usingTouch=event.pointerType==='touch';
   if(document.activeElement!==canvas)canvas.focus({preventScroll:true});
-  if(event.button===0 && mouseWanted && !ownsMouse()){
+  if(!usingTouch && event.button===0 && mouseWanted && !ownsMouse()){
     if(canvas.requestPointerLock)canvas.requestPointerLock();
     else lockFailed();
   }
@@ -262,6 +265,7 @@ function focusPlay(event){
   if(audio && audio.state==='suspended')audio.resume().catch(()=>{});
 }
 start.addEventListener('click',play);
+canvas.addEventListener('touchstart',()=>{usingTouch=true;},{capture:true,passive:true});
 canvas.addEventListener('pointerdown',focusPlay);
 canvas.addEventListener('contextmenu',event=>event.preventDefault());
 full.addEventListener('click',()=>{
