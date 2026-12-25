@@ -146,24 +146,70 @@ async function play(){
     document.body.classList.remove('busy');
     document.body.classList.add('running');
     canvas.focus({preventScroll:true});
-    hint.hidden=!!document.pointerLockElement;
+    mouseUI();
   }catch(e){fail(e.message || 'Please try again.');}
   finally{for(const url of urls)URL.revokeObjectURL(url);}
 }
-function focusPlay(){
+// Keep gameplay capture separate from free-cursor windows such as Mail.
+// The Web player polls this each frame. A different lock ID discards only
+// the first mouse delta after a genuine release or focus change.
+let mouseWanted=false, lockId=1, lastLock=false, pendingUntil=0, captureDenied=false;
+const ownsMouse=()=>document.pointerLockElement===canvas;
+const defaultHint=hint.textContent;
+function mouseUI(){
+  const locked=ownsMouse();
+  document.body.classList.toggle('locked',locked);
+  hint.hidden=!player || failed || !mouseWanted || locked;
+  hint.textContent=captureDenied ? 'Mouse capture failed. Click to retry or press Esc.' : defaultHint;
+}
+canvas.juniperMouse=want=>{
+  if(mouseWanted!==want){
+    mouseWanted=want;
+    captureDenied=false;
+    mouseUI();
+  }
+  return want && ownsMouse() ? lockId : 0;
+};
+function lockFailed(){
+  pendingUntil=0;
+  if(!ownsMouse() && mouseWanted){captureDenied=true;mouseUI();}
+}
+// Unity can also request capture on every mouse button. Share the same
+// native request with the launcher, scoped to this canvas only.
+if(typeof canvas.requestPointerLock==='function'){
+  const request=canvas.requestPointerLock.bind(canvas);
+  canvas.requestPointerLock=(...args)=>{
+    if(ownsMouse() || performance.now()<pendingUntil)return;
+    pendingUntil=performance.now()+1500;
+    try{
+      const result=request(...args);
+      if(result && result.catch)result.catch(lockFailed);
+      return result;
+    }catch(e){lockFailed();}
+  };
+}
+document.addEventListener('pointerlockchange',()=>{
+  const locked=ownsMouse();
+  if(locked && !lastLock)lockId++;
+  lastLock=locked;
+  pendingUntil=0;
+  captureDenied=false;
+  mouseUI();
+});
+document.addEventListener('pointerlockerror',lockFailed);
+function focusPlay(event){
   if(!player || failed)return;
-  hint.hidden=true;
-  canvas.focus({preventScroll:true});
+  if(document.activeElement!==canvas)canvas.focus({preventScroll:true});
+  if(event.button===0 && mouseWanted && !ownsMouse()){
+    if(canvas.requestPointerLock)canvas.requestPointerLock();
+    else lockFailed();
+  }
   const audio=player.Module?.WEBAudio?.audioContext;
   if(audio && audio.state==='suspended')audio.resume().catch(()=>{});
 }
 start.addEventListener('click',play);
 canvas.addEventListener('pointerdown',focusPlay);
 canvas.addEventListener('contextmenu',event=>event.preventDefault());
-document.addEventListener('pointerlockchange',()=>{
-  if(document.pointerLockElement)hint.hidden=true;
-  if(player)document.body.classList.toggle('locked',!!document.pointerLockElement);
-});
 full.addEventListener('click',()=>{
   if(!player)return;
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
