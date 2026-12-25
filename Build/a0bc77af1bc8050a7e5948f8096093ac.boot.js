@@ -8,7 +8,47 @@ let player=null, active=false, failed=false;
 const parts=build.files, totals=parts.map(()=>0);
 const niceSize=amount=>Math.round(amount/1e6)+' MB';
 const total=parts.reduce((sum,x)=>sum+x.bytes,0);
-state.textContent=niceSize(total)+' first download';
+state.textContent=niceSize(total)+' per launch';
+
+// Read-only storage diagnostics are opt-in. Nothing is sent to the server.
+async function showStorage(){
+  const panel=byId('storage');
+  panel.hidden=false;
+  stage.hidden=true;
+  byId('storage-site').textContent=location.origin;
+  const output=byId('storage-total'), breakdown=byId('storage-details');
+  const refresh=byId('storage-refresh');
+  const size=value=>value===0?'0 B':value<1000?value+' B':
+    value<1e6?(value/1e3).toFixed(1)+' KB':
+    value<1e9?(value/1e6).toFixed(1)+' MB':(value/1e9).toFixed(2)+' GB';
+  const update=async()=>{
+    refresh.disabled=true;
+    breakdown.textContent='';
+    output.textContent='Measuring…';
+    try{
+      const result=await navigator.storage.estimate();
+      if(!Number.isFinite(result.usage))throw Error();
+      output.textContent=size(result.usage);
+      // Some browsers supply only a total. Omit categories where there is no reading.
+      const details=result.usageDetails || {};
+      const labels={indexedDB:'IndexedDB',caches:'Cache Storage',fileSystem:'File system',
+        serviceWorkerRegistrations:'Service workers',other:'Other'};
+      breakdown.textContent=Object.entries(labels)
+        .filter(([key])=>Number.isFinite(details[key]))
+        .map(([key,label])=>label+' '+size(details[key])).join('  ·  ');
+    }catch{
+      output.textContent='Estimate unavailable';
+    }finally{refresh.disabled=false;}
+  };
+  refresh.addEventListener('click',update);
+  byId('storage-close').addEventListener('click',()=>{
+    panel.hidden=true;
+    stage.hidden=false;
+    start.focus({preventScroll:true});
+  });
+  await update();
+}
+if(typeof location!=='undefined' && new URL(location.href).searchParams.get('storage')==='1')showStorage();
 function progress(value,message,sub){
   bar.value=Math.min(100,Math.max(bar.value,value));
   title.textContent=message;
@@ -35,7 +75,7 @@ async function getPart(item,index){
   for(let attempt=0;attempt<3;attempt++){
     const control=new AbortController(),timer=setTimeout(()=>control.abort(),120000);
     try{
-      const resp=await fetch(item.file,{cache:attempt?'reload':'default',signal:control.signal});
+      const resp=await fetch(item.file,{cache:'no-store',signal:control.signal});
       if(!resp.ok)throw Error('Download failed (HTTP '+resp.status+').');
       const bytes=new Uint8Array(item.bytes);
       if(resp.body&&resp.body.getReader){
@@ -58,7 +98,7 @@ async function getPart(item,index){
       const hash=Array.from(new Uint8Array(check),v=>v.toString(16).padStart(2,'0')).join('');
       if(hash!==item.sha)throw Error('File changed during download.');
       totals[index]=item.bytes;readProgress();
-      return new Blob([bytes]);
+      return bytes;
     }catch(e){
       totals[index]=0;
       if(attempt===2)throw Error('Check your connection and reload the page. '+e.message);
@@ -79,18 +119,31 @@ async function fetchGame(){
   for(let index=0;index<blocks.length;index++){
     const name=parts[index].type;
     (groups[name]??=[]).push(blocks[index]);
+    blocks[index]=null;
   }
   progress(79,'Unpacking','Preparing the world');
   // GitHub Pages cannot set a custom Content-Encoding for Unity files. Use the
   // browser's streaming decoder, or let Unity decompress the original marked bytes.
   const values={};
   for(const [name,items] of Object.entries(groups)){
-    let blob=new Blob(items,{type:'application/octet-stream'});
+    // Consume verified blocks directly. Avoid staging compressed and expanded
+    // copies in the browser's blob store, which Chrome can spill to disk.
+    let length=items.reduce((sum,block)=>sum+block.byteLength,0);
+    let stream=new ReadableStream({
+      pull(controller){
+        if(items.length)controller.enqueue(items.shift());
+        else controller.close();
+      },
+      cancel(){items.length=0;}
+    });
     if(typeof DecompressionStream==='function'){
-      blob=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
-      if(blob.size!==build.expanded[name])throw Error('Incomplete game data. Please reload.');
+      length=build.expanded[name];
+      stream=stream.pipeThrough(new DecompressionStream('gzip'));
     }
-    values[name]=blob;
+    values[name]=new Response(stream,{headers:{
+      'Content-Type':name==='codeUrl'?'application/wasm':'application/octet-stream',
+      'Content-Length':String(length),'Cache-Control':'no-store'
+    }});
   }
   return values;
 }
@@ -117,13 +170,13 @@ async function play(){
   document.body.classList.add('busy');
   bar.hidden=false;
   progress(0,'Downloading','Connecting');
-  const urls=[];
   try{
     checkBrowser();
     const [game]=await Promise.all([fetchGame(),attachLoader()]);
     if(failed)return;
     const config={
       ...build.unity,
+      juniperFiles:new Map(),
       streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,
       devicePixelRatio:Math.min(1,window.devicePixelRatio || 1),
       cacheControl:()=> 'no-store',
@@ -134,8 +187,10 @@ async function play(){
       onQuit:()=>location.reload()
     };
     for(const [key,value] of Object.entries(game)){
-      const url=URL.createObjectURL(value);
-      config[key]=url;urls.push(url);delete game[key];
+      const url=new URL('Build/'+key+'.stream',document.baseURI).href;
+      config[key]=url;
+      config.juniperFiles.set(url,value);
+      delete game[key];
     }
     progress(82,'Starting','Starting Unity');
     player=await createUnityInstance(canvas,config,n=>{
@@ -148,7 +203,6 @@ async function play(){
     canvas.focus({preventScroll:true});
     mouseUI();
   }catch(e){fail(e.message || 'Please try again.');}
-  finally{for(const url of urls)URL.revokeObjectURL(url);}
 }
 // Keep gameplay capture separate from free-cursor windows such as Mail.
 // The Web player polls this each frame. A different lock ID discards only
