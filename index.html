@@ -181,6 +181,88 @@ footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-und
 @media (max-width:365px){
  #start:enabled{font-size:14px}
 }
+#jc-report,#jc-meter{--amber:#ffc375;--ink:#fff6e3;--muted:#bdd0c9;--edge:#ffffff26;--soft:#1d3635;--green:#8ae4b2;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.4;font-variant-numeric:tabular-nums;color-scheme:dark}
+#jc-report{position:fixed;inset:0;margin:auto;isolation:isolate;overflow:auto;overscroll-behavior:contain;width:min(568px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);border:1px solid #b7cbbd44;border-radius:20px;background:#102726;box-shadow:0 18px 70px #071211aa;padding:0;scrollbar-color:#527169 transparent;font-size:15px;text-align:left}
+#jc-report::backdrop{background:#031314bf}
+#jc-report .jc-pad{padding:24px 28px 26px;background:linear-gradient(160deg,#1e3b38 0%,#102726 38%)}
+#jc-report .jc-top,#jc-report .jc-flag,#jc-report .jc-line,#jc-report .jc-actions,#jc-report .jc-caption,#jc-report label{display:flex;align-items:center;gap:10px}
+#jc-report .jc-top{margin-bottom:14px}
+#jc-report .jc-flag{font-weight:800;font-size:11px;letter-spacing:.19em;color:var(--amber)}
+#jc-report .jc-local{margin-left:auto;display:inline-block;border:1px solid #aacabe50;border-radius:99px;padding:3px 10px;color:#dcf6ea;font-weight:600;font-size:12px}
+#jc-report h2{font-size:30px;line-height:1.14;font-weight:750;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance;outline:none}
+#jc-report p,#jc-report figure,#jc-report fieldset{padding:0;margin:0}
+#jc-description,#jc-readout,#jc-report .jc-note,#jc-settings,#jc-report figure span{color:var(--muted)}
+#jc-report #jc-guide{display:grid;gap:12px;margin:20px 0;padding:18px 0;border-block:1px solid var(--edge)}
+#jc-report .jc-line{align-items:flex-start;gap:12px}
+#jc-report .jc-line span{background:#ffc37518;color:var(--amber);border-radius:50%;font-size:13px;font-weight:750;width:24px;line-height:24px;text-align:center;flex-shrink:0}
+#jc-report .jc-line p{margin-top:1px}
+#jc-report kbd{font:inherit;font-size:.86em;border:1px solid #69827b;border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+#jc-report button{background:#294443;padding:0 16px;min-height:43px;color:var(--ink);font-size:14px;font-weight:650;border-radius:9px}
+#jc-report button:focus-visible,#jc-report summary:focus-visible,#jc-report input:focus-visible{outline:2px solid #fff0cc;outline-offset:3px}
+#jc-report button:hover:not(:disabled){background:#375855}
+#jc-report .jc-primary{background:var(--amber);color:#162b26;font-weight:750}
+#jc-report .jc-primary:hover:not(:disabled){background:#ffd498}
+#jc-report button:disabled{cursor:default;opacity:.56}
+#jc-report #jc-exit{display:grid;place-items:center;min-height:32px;width:32px;padding:0;border-radius:50%;background:#ffffff0c;color:var(--muted)}
+#jc-report #jc-exit:hover{background:#ffffff1e;color:white}
+#jc-report fieldset{border:0;display:grid;gap:6px;min-width:0}
+#jc-report legend{font-size:13px;font-weight:700;margin-bottom:7px;padding:0}
+#jc-report label{cursor:pointer;font-size:14px;min-height:24px;width:fit-content}
+#jc-report input{accent-color:var(--amber);height:17px;width:17px;margin:0;cursor:pointer;flex-shrink:0}
+#jc-report .jc-note,#jc-report #jc-message{font-size:13px;margin-top:15px;line-height:1.5}
+#jc-report #jc-message{color:var(--green);overflow-wrap:anywhere}
+#jc-report #jc-message.jc-warn{color:var(--amber)}
+#jc-report .jc-actions{margin-top:20px;flex-wrap:wrap;justify-content:flex-end}
+#jc-report #jc-discard{color:#ffd2b4;padding:0 8px;margin-right:auto;background:none}
+#jc-report #jc-discard:hover{text-decoration:underline}
+#jc-report .jc-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 0 15px}
+#jc-report .jc-stats div+div{border-left:1px solid var(--edge);padding-left:16px}
+#jc-report .jc-stats b{display:block;font-size:24px;line-height:1.3;letter-spacing:-.03em;white-space:nowrap}
+#jc-report .jc-stats span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+#jc-report #jc-avg{color:var(--amber)}
+#jc-report figure{background:#091c1c;border:1px solid #ffffff14;border-radius:12px;padding:13px 16px}
+#jc-report .jc-caption{justify-content:space-between;font-size:12px}
+#jc-plot{height:80px;margin:10px 0 8px;display:flex;align-items:stretch;gap:3px;background:repeating-linear-gradient(to top,#cfe6df20,#cfe6df20 1px,transparent 1px,transparent 25%);border-bottom:1px solid #dff2ed38}
+#jc-report #jc-plot button{position:relative;display:flex;align-items:end;justify-content:center;flex:1;min-width:0;background:transparent;padding:0;border-radius:2px;min-height:0}
+#jc-plot span{display:block;width:100%;max-width:38px;min-height:2px;border-radius:3px 3px 0 0;background:#76b8a9}
+#jc-plot button[aria-pressed=true] span,#jc-plot button:hover span{background:var(--amber)}
+#jc-readout{font-size:12px;font-weight:600;line-height:1.5}
+#jc-report #jc-settings{font-size:13px;margin:12px 0 15px;padding-bottom:13px;border-bottom:1px solid var(--edge)}
+#jc-report details{font-size:13px;margin-top:12px}
+#jc-report summary{width:fit-content;cursor:pointer;color:var(--amber);font-weight:650}
+#jc-report pre{max-height:180px;color:#d7efea;background:#071b1b;padding:12px;border-radius:8px;overflow:auto;user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 Consolas,monospace}
+#jc-meter{pointer-events:none;user-select:none;position:absolute;top:15%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 15px;font-size:14px;font-weight:650;background:#0c2222f0;border-radius:12px;border:1px solid var(--edge);box-shadow:0 3px 10px #0003;white-space:nowrap}
+#jc-meter svg{color:var(--amber)}
+#jc-meter progress{appearance:none;width:min(100px,21vw);height:5px;background:#ffffff26;border:none;overflow:hidden;border-radius:5px}
+#jc-meter progress::-webkit-progress-bar{background:transparent}
+#jc-meter progress::-webkit-progress-value{background:var(--amber)}
+#jc-meter progress::-moz-progress-bar{background:var(--amber)}
+#jc-meter.jc-complete svg{color:var(--green)}
+@media(max-width:510px),(max-height:730px){
+ #jc-report .jc-pad{padding:17px}
+ #jc-report .jc-top{margin-bottom:9px}
+ #jc-report .jc-stats b{font-size:18px}
+ #jc-report .jc-stats span{font-size:11px}
+ #jc-report .jc-stats div+div{padding-left:9px}
+ #jc-report h2{font-size:25px}
+ #jc-report .jc-actions{gap:8px;margin-top:14px}
+ #jc-report button{padding:0 11px;font-size:13px}
+ #jc-plot{height:60px;gap:2px}
+ #jc-report #jc-guide{margin:15px 0;padding:12px 0}
+ #jc-report #jc-settings{margin:9px 0;padding-bottom:9px}
+}
+@media(max-width:438px){
+ #jc-report #jc-discard{width:100%;order:5}
+ #jc-report .jc-actions button{flex:1 0 auto}
+ #jc-report .jc-flag{font-size:10px;letter-spacing:.1em}
+ #jc-report #jc-graph-hint{display:none}
+ #jc-report .jc-stats b{font-size:16px}
+ #jc-report .jc-stats>div{min-width:0}
+ #jc-report figure{padding:10px}
+ #jc-meter{font-size:12px}
+ #jc-report .jc-stats span{line-height:1.15}
+}
+
 </style>
 </head>
 <body>
@@ -212,23 +294,76 @@ footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-und
     </p>
   </section>
   <nav id="downloads" aria-label="Desktop downloads">
-    <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/latest/download/Juniper-Court-Windows-x64.zip" aria-label="Download for Windows 64-bit">
+    <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/latest/download/Juniper-Court-Windows-x64.zip" aria-label="Download build 158 for Windows 64-bit">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 1h10.2v10.2H1zm11.8 0H23v10.2H12.8zM1 12.8h10.2V23H1zm11.8 0H23V23H12.8z"/></svg>
-      <span><small>Download for</small><strong>Windows 64-bit</strong></span>
+      <span><small>Download · 158</small><strong>Windows 64-bit</strong></span>
       <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
     </a>
-    <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/latest/download/Juniper-Court-macOS-arm64.zip" aria-label="Download for macOS (ARM)">
+    <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/download/cs140/Juniper-Court-macOS-arm64.zip" aria-label="Download previous build 140 for macOS (ARM)">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.7.8c.1 1.4-.4 2.8-1.3 3.8-1 1.1-2.2 1.7-3.5 1.6-.2-1.4.4-2.8 1.3-3.7C14 1.6 15.5.9 16.7.8ZM20.7 8.3c-2.4 1.5-3.1 4.5-1.6 6.7.5.8 1.4 1.5 2.3 1.9-.5 1.6-1.4 3.1-2.4 4.4-.9 1.2-1.9 2-3.3 1.8-1.2-.1-2.1-.9-3.6-.9-1.6 0-2.7.9-3.8.9-1.3 0-2.3-.9-3.2-2.2C3 18.1 1.7 14.4 2.6 11a6.3 6.3 0 0 1 5.8-4.7c1.4 0 2.7 1 3.7 1s2.6-1.1 4.3-1.1c1.8 0 3.3.7 4.3 2.1Z"/></svg>
-      <span><small>Download for</small><strong>macOS (ARM)</strong></span>
+      <span><small>Older build · 140</small><strong>macOS (ARM)</strong></span>
       <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
     </a>
   </nav>
-  <p id="guide">ZIP files &nbsp;·&nbsp; <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/latest" target="_blank" rel="noopener">Install instructions &amp; release notes</a></p>
+  <p id="guide">Web build 158 &nbsp;·&nbsp; <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/latest" target="_blank" rel="noopener">Install instructions &amp; release notes</a><br>To join build 158 on Mac, play in your browser.</p>
   <noscript>Enable JavaScript to play.</noscript>
   <footer><span><kbd>W A S D</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>Tab</kbd> Inventory</span><span><kbd>Esc</kbd> Pause</span><a href="credits.html" target="_blank" rel="noopener">Audio credits</a></footer>
 </div>
 <div id="hint" hidden>Click to capture mouse &nbsp; · &nbsp; Esc for the menu</div>
 <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+<aside id="jc-meter" hidden aria-live="off">
+  <svg aria-hidden="true" viewBox="0 0 24 20" width="22" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 10h5l3-8 5 16 3-8h6"/></svg>
+  <span id="jc-clock">Get ready</span><progress id="jc-progress" aria-label="FPS sample" max="20000" value="0"></progress>
+</aside>
+<dialog id="jc-report" data-build="web-c8a0ab3214b4" aria-labelledby="jc-title" aria-describedby="jc-description">
+  <div class="jc-pad">
+    <div class="jc-top">
+      <div class="jc-flag"><svg aria-hidden="true" viewBox="0 0 22 21" width="22" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M0 11h5l3-9 5 17 3-8h6"/></svg> JUNIPER COURT</div>
+      <span class="jc-local">Local only</span>
+      <button id="jc-exit" aria-label="Back to pause menu" type="button" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 3 12 12M15 3 3 15"/></svg>
+      </button>
+    </div>
+    <h2 id="jc-title" tabindex="-1">Report low FPS</h2>
+    <p id="jc-description"></p>
+    <div id="jc-guide">
+      <div class="jc-line"><span>1</span><p>Face the slow view for 10 seconds.</p></div>
+      <div class="jc-line"><span>2</span><p>Turn around for the next 10 seconds. Keep the same settings.</p></div>
+      <div class="jc-line"><span>3</span><p>Press <kbd>Esc</kbd> to review the sample and download the JSON file.</p></div>
+    </div>
+    <div id="jc-results" hidden>
+      <div class="jc-stats">
+        <div><b id="jc-avg"></b><span>Average FPS</span></div>
+        <div><b id="jc-p95"></b><span>95th percentile</span></div>
+        <div><b id="jc-max"></b><span>Slowest frame</span></div>
+      </div>
+      <figure>
+        <div class="jc-caption"><strong>Frames per second</strong><span id="jc-graph-hint">Select a bar for details</span></div>
+        <div id="jc-plot" role="group" aria-label="FPS across the sample"></div>
+        <div id="jc-readout"></div>
+      </figure>
+      <p id="jc-settings"></p>
+    </div>
+    <fieldset id="jc-choice">
+      <legend>Optional details</legend>
+      <label><input id="jc-place" autocomplete="off" type="checkbox">In-game position, rounded to 100 m</label>
+      <label><input id="jc-card" autocomplete="off" type="checkbox"><span id="jc-card-label">Graphics card model, if available</span></label>
+    </fieldset>
+    <details id="jc-source" hidden>
+      <summary>View report JSON</summary>
+      <pre id="jc-json" tabindex="0"></pre>
+    </details>
+    <p class="jc-note" id="jc-note">You decide what to save. No screenshots, account names or save data.</p>
+    <p id="jc-message" role="status" hidden></p>
+    <div class="jc-actions">
+      <button id="jc-discard" type="button" hidden>Discard</button>
+      <button id="jc-cancel" type="button">Cancel</button>
+      <button id="jc-download" type="button" class="jc-primary" hidden>Download JSON</button>
+      <button id="jc-start" type="button" class="jc-primary">Start sample</button>
+    </div>
+  </div>
+</dialog>
+
 </main>
 <div id="storage" hidden>
   <section aria-labelledby="storage-title">
@@ -315,7 +450,7 @@ footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-und
   checkGPU();
 })();
 </script>
-<script type="application/json" id="release">{"loader":"Build/6b4e769fa7158bbf702db50f4cc76814.loader.js","integrity":"sha256-a052n6cVi79wLbUPTMdoFKJQOuOOSmm/5qMSlVA73ug=","unity":{"productName":"Juniper Court","companyName":"Juniper Court","productVersion":"1.0"},"files":[{"type":"dataUrl","file":"Build/83b4e18a594c800747a19f56edaac93b.bin","bytes":12582912,"sha":"83b4e18a594c800747a19f56edaac93be1573d640f4963a8184605e70a8c488d"},{"type":"dataUrl","file":"Build/ebd559967582d3db33e57bbc6f2e7c05.bin","bytes":12582912,"sha":"ebd559967582d3db33e57bbc6f2e7c05cda6e8b16655fd8614c5d95f9204ec4e"},{"type":"dataUrl","file":"Build/a356c7693b2ce06e5f191bbe0bea03d2.bin","bytes":12582912,"sha":"a356c7693b2ce06e5f191bbe0bea03d2c85e6e9e9da0f158bc333123a72fc0fd"},{"type":"dataUrl","file":"Build/a7757f7f83aabc39052b016be2e0360f.bin","bytes":12582912,"sha":"a7757f7f83aabc39052b016be2e0360fe33b9dd4266f87cb93a0898fa68fe278"},{"type":"dataUrl","file":"Build/1e2d58b1e19f2719fc1bbf7bee4481e5.bin","bytes":12582912,"sha":"1e2d58b1e19f2719fc1bbf7bee4481e5b6e40ea4b2782b15592a7eb23311c9bd"},{"type":"dataUrl","file":"Build/720e4ec4c9b8d683924b20d05bf95974.bin","bytes":12582912,"sha":"720e4ec4c9b8d683924b20d05bf95974fe52da28a1fd614d77e263f7d40cb6f4"},{"type":"dataUrl","file":"Build/fd6486d6ef61e34278a8a7ed93804e6d.bin","bytes":12582912,"sha":"fd6486d6ef61e34278a8a7ed93804e6df9fb6fe35c88cb56139360c83848ca5c"},{"type":"dataUrl","file":"Build/da9eac45259adfd4bf8f76c6076ec20a.bin","bytes":12582912,"sha":"da9eac45259adfd4bf8f76c6076ec20a4be36e521d16306b4be27e4838e824a5"},{"type":"dataUrl","file":"Build/3f7bcfbfdaffbe1a8ee22a1182bf5260.bin","bytes":12582912,"sha":"3f7bcfbfdaffbe1a8ee22a1182bf526057b1df9ace62e506266eb673dc900881"},{"type":"dataUrl","file":"Build/8f1a9ee23c8f41fa23f01b116b534071.bin","bytes":12582912,"sha":"8f1a9ee23c8f41fa23f01b116b534071949d2c250577c5525fb10be2dd157a48"},{"type":"dataUrl","file":"Build/33eaff7ca09a2f8452dffaee5116972b.bin","bytes":12582912,"sha":"33eaff7ca09a2f8452dffaee5116972b17b5e167f5ee9d45ce60e54f4364293f"},{"type":"dataUrl","file":"Build/776adafd7dd67de18dbee128207ef71e.bin","bytes":12582912,"sha":"776adafd7dd67de18dbee128207ef71e99f5bc35495257e8731f8103f84ca513"},{"type":"dataUrl","file":"Build/2eff2a66ab19a7158b8099ec3dc0bcde.bin","bytes":12582912,"sha":"2eff2a66ab19a7158b8099ec3dc0bcded1230c1b808ac41e7cfcf55a569791c5"},{"type":"dataUrl","file":"Build/66e3b3761ac15df673deef0d37c70360.bin","bytes":12582912,"sha":"66e3b3761ac15df673deef0d37c7036037a80a6cb02c435b1cd4d10b76f7b842"},{"type":"dataUrl","file":"Build/7ba913653cd7ee80f6b4c75700c9a224.bin","bytes":12582912,"sha":"7ba913653cd7ee80f6b4c75700c9a22441a340ec3deb96bfe6078496c7f2d4b2"},{"type":"dataUrl","file":"Build/1aa3b41ea2a20881783f73e0b7da8a2f.bin","bytes":12582912,"sha":"1aa3b41ea2a20881783f73e0b7da8a2fa499d66ab3f50015a7828efa615c9f38"},{"type":"dataUrl","file":"Build/5ee7ceed806c96ab1d5ed9b330b63774.bin","bytes":12582912,"sha":"5ee7ceed806c96ab1d5ed9b330b63774626072672954fee01373323353accabc"},{"type":"dataUrl","file":"Build/d284a951003aa28223492e479ba3f479.bin","bytes":12582912,"sha":"d284a951003aa28223492e479ba3f4792fac254cf9f11d4ad16912e961575cfc"},{"type":"dataUrl","file":"Build/cf4bf901b578c24ece71659ad63a432f.bin","bytes":12582912,"sha":"cf4bf901b578c24ece71659ad63a432f0d105cd9ccff04e937660c9e8ca534b9"},{"type":"dataUrl","file":"Build/3127ba492e0e2752969f4a2c376f2987.bin","bytes":12582912,"sha":"3127ba492e0e2752969f4a2c376f2987ea3caffcc16f49c8510549c299cb51bc"},{"type":"dataUrl","file":"Build/eb7239e76088baccba1e0aefba2d7990.bin","bytes":12582912,"sha":"eb7239e76088baccba1e0aefba2d799007109e6be5c2863ace11e6c3ff0c4038"},{"type":"dataUrl","file":"Build/ef8d40ef2e0183f1143e0622318fb69f.bin","bytes":12582912,"sha":"ef8d40ef2e0183f1143e0622318fb69f6f81b5d49637823e0456773730a0e06e"},{"type":"dataUrl","file":"Build/ead0830fdd11d15e20ed8e2f4dc49c5b.bin","bytes":12582912,"sha":"ead0830fdd11d15e20ed8e2f4dc49c5b3a3b68de8bd8761db5c49c0da744f62a"},{"type":"dataUrl","file":"Build/a9e16c2b4c8db7db62a1dbcc2fed8902.bin","bytes":12582912,"sha":"a9e16c2b4c8db7db62a1dbcc2fed8902b0543c74e6b4ef9535a7680816b46028"},{"type":"dataUrl","file":"Build/4e5c681836be17c889e1654e758fbcd6.bin","bytes":12582912,"sha":"4e5c681836be17c889e1654e758fbcd62f6a87dbc1201e57b71221b28ed90dc1"},{"type":"dataUrl","file":"Build/f6bf98ed62270420357901173d3aff98.bin","bytes":12582912,"sha":"f6bf98ed62270420357901173d3aff98c87aa9428e058c78927a6e8cc6a11546"},{"type":"dataUrl","file":"Build/ddd042fc0387b5e1d89be2f96c09189e.bin","bytes":12582912,"sha":"ddd042fc0387b5e1d89be2f96c09189e4104ae3583d999cc8ace866b79bc735d"},{"type":"dataUrl","file":"Build/31ba235f09a62855923082e0b0147b75.bin","bytes":12582912,"sha":"31ba235f09a62855923082e0b0147b75eb0b38952042195b3e9a9a7b601d002a"},{"type":"dataUrl","file":"Build/5bb7d5ad8ef21740178db91c81706af7.bin","bytes":11816976,"sha":"5bb7d5ad8ef21740178db91c81706af71563d58bce40911f20012cc8d2940916"},{"type":"codeUrl","file":"Build/66237ce5e54273e1ff89c079510a1144.bin","bytes":12582912,"sha":"66237ce5e54273e1ff89c079510a114478c3a1559b9e5715df78fbde17ea2cf2"},{"type":"codeUrl","file":"Build/4204398b9ea848af52a683b37aa38fa7.bin","bytes":909285,"sha":"4204398b9ea848af52a683b37aa38fa7c35865dfe35273f8b6646bf601d61fb3"},{"type":"frameworkUrl","file":"Build/5e7d2ba1683f81e9fe5d635c84e6d1e0.bin","bytes":85246,"sha":"5e7d2ba1683f81e9fe5d635c84e6d1e0930291ec3acfc273b86c2b62ef64fa41"}],"expanded":{"dataUrl":423907966,"codeUrl":50123752,"frameworkUrl":366662}}</script>
-<script src="Build/bf6aaaadeb0bebab76844a13d7e61afb.boot.js"></script>
+<script type="application/json" id="release">{"loader":"Build/b47fbef3319a1917ddb3901ff2f48f7b.loader.js","integrity":"sha256-tH++8zGaGRfds5Af8vSPe/QhuqBXbUJqURuFmhkc+HE=","unity":{"productName":"Juniper Court","companyName":"Juniper Court","productVersion":"1.0"},"files":[{"type":"dataUrl","file":"Build/546a4d126c36872037ca484cc148f860.bin","bytes":12582912,"sha":"546a4d126c36872037ca484cc148f8600abd81054de24a889d1c443d00c7867e"},{"type":"dataUrl","file":"Build/ca95cd6c1a5fc9b011de98f745e0a95c.bin","bytes":12582912,"sha":"ca95cd6c1a5fc9b011de98f745e0a95ca8b36cbbcc7e0f65444773d155698860"},{"type":"dataUrl","file":"Build/66af2def6d3f1303d8f8d2b79089f1e6.bin","bytes":12582912,"sha":"66af2def6d3f1303d8f8d2b79089f1e6072807b5864f33027d24e7e4e554800b"},{"type":"dataUrl","file":"Build/66c34691fc6852ee61bcb1f4236d8e3f.bin","bytes":12582912,"sha":"66c34691fc6852ee61bcb1f4236d8e3ff0e48c0f23adabf1fd2042a988f37f84"},{"type":"dataUrl","file":"Build/6cbeac241998909cd906f006331d17d1.bin","bytes":12582912,"sha":"6cbeac241998909cd906f006331d17d186e28293c99e301d3511467b93569d47"},{"type":"dataUrl","file":"Build/9b58fecf5e77bb2ad67cc974ba249fec.bin","bytes":12582912,"sha":"9b58fecf5e77bb2ad67cc974ba249fec16a94cd6b01487b97090b28d26e63491"},{"type":"dataUrl","file":"Build/6c03256af86983e2d2eaed7e591b5cf6.bin","bytes":12582912,"sha":"6c03256af86983e2d2eaed7e591b5cf698b88d9ef8f9bc406d980c6369fa606b"},{"type":"dataUrl","file":"Build/5a53d384c446769791d68d330503cdf2.bin","bytes":12582912,"sha":"5a53d384c446769791d68d330503cdf28e432ac31bb2c9cb63853663acb2cb4f"},{"type":"dataUrl","file":"Build/6ab7daf10fca26ecd1b883d8b0107e98.bin","bytes":12582912,"sha":"6ab7daf10fca26ecd1b883d8b0107e989316dc5a9168c58bcbba21617a11a80c"},{"type":"dataUrl","file":"Build/5b40f10041748074ad18167f4fb0b415.bin","bytes":12582912,"sha":"5b40f10041748074ad18167f4fb0b415b551513cc36d5ccb5720287ab12c4921"},{"type":"dataUrl","file":"Build/39d75a5ea73aa7d6a0151ab603d55eaa.bin","bytes":12582912,"sha":"39d75a5ea73aa7d6a0151ab603d55eaaf6384d7bd94a8ce6d3c0a048aaddea8d"},{"type":"dataUrl","file":"Build/df5f97830f6c41fccfbe281538096e2e.bin","bytes":12582912,"sha":"df5f97830f6c41fccfbe281538096e2e59753da287b26479ab12e9cec9982a83"},{"type":"dataUrl","file":"Build/5e9e5797c7ca6fe1b535e70516b2cb63.bin","bytes":12582912,"sha":"5e9e5797c7ca6fe1b535e70516b2cb63b0653bd587441444ea255a9252ed97d8"},{"type":"dataUrl","file":"Build/2c999e3746606e169b4b9f516c0da2bd.bin","bytes":12582912,"sha":"2c999e3746606e169b4b9f516c0da2bd036e2d8559cd0971880e6c66ffd433f9"},{"type":"dataUrl","file":"Build/833714ac6a8ac07d5e9b77824141a808.bin","bytes":12582912,"sha":"833714ac6a8ac07d5e9b77824141a80832a794b9dcb55cf5d587198041e8a4f7"},{"type":"dataUrl","file":"Build/dae5c8be6812b17437bd0e499bd1c5ca.bin","bytes":12582912,"sha":"dae5c8be6812b17437bd0e499bd1c5cad32e7b3d396b9544bc7e52a73f046fb3"},{"type":"dataUrl","file":"Build/4c22be356ff92dcd074bdc8d6973452c.bin","bytes":12582912,"sha":"4c22be356ff92dcd074bdc8d6973452caf204bc8d81702b9e4774f09e8d5750b"},{"type":"dataUrl","file":"Build/f6c14fd908d9ef564dba4158ed26a3da.bin","bytes":12582912,"sha":"f6c14fd908d9ef564dba4158ed26a3da4925c1583142337d486c51811bb26577"},{"type":"dataUrl","file":"Build/4021f673f0875a2d351c3ccbf875a9b1.bin","bytes":12582912,"sha":"4021f673f0875a2d351c3ccbf875a9b11a2015a2cb13b2af4ce673ff26e3f21a"},{"type":"dataUrl","file":"Build/a3a4e14f45e7485adb031891cfc40006.bin","bytes":12582912,"sha":"a3a4e14f45e7485adb031891cfc40006bfa691e1a75a854db40f7e56f950624c"},{"type":"dataUrl","file":"Build/e41c4f404e9cc1e6d1d160f511fcbd2a.bin","bytes":12582912,"sha":"e41c4f404e9cc1e6d1d160f511fcbd2a71b082f0c4b52d703b73162056424fe1"},{"type":"dataUrl","file":"Build/74d5ad2c57bb379ea73db5cd91c78fb2.bin","bytes":12582912,"sha":"74d5ad2c57bb379ea73db5cd91c78fb202f7c72007f64b1afbe5332e90e19f4f"},{"type":"dataUrl","file":"Build/670f04aced1b16d0759a7388f09e49b9.bin","bytes":12582912,"sha":"670f04aced1b16d0759a7388f09e49b9c4416da6d1fc40fc94dfc76c87628af3"},{"type":"dataUrl","file":"Build/be33665aecadf29456a39bc1778b3e23.bin","bytes":12582912,"sha":"be33665aecadf29456a39bc1778b3e2352182a980bdfbe3226ff29dbc1288905"},{"type":"dataUrl","file":"Build/1e1e527140dfbe73bc97633e15ccfe62.bin","bytes":12582912,"sha":"1e1e527140dfbe73bc97633e15ccfe6219c8d9689d0f31c6ea915c38b4f4c2a1"},{"type":"dataUrl","file":"Build/f66b8648d084111cc4f7ab896de71058.bin","bytes":12582912,"sha":"f66b8648d084111cc4f7ab896de7105849a4f03f2b74fa28a46e161f01c4364b"},{"type":"dataUrl","file":"Build/7247cd7721b0590a610c4c98453550b2.bin","bytes":12582912,"sha":"7247cd7721b0590a610c4c98453550b2ca5400055c0a9c26004281699b945c23"},{"type":"dataUrl","file":"Build/32f98dfa64b73ac1ede4a33a08b0cdcf.bin","bytes":12582912,"sha":"32f98dfa64b73ac1ede4a33a08b0cdcf6b86b2a0b67854ce7541001efcb51fc4"},{"type":"dataUrl","file":"Build/afc51386009929acea1640d9fdcb9d71.bin","bytes":12582912,"sha":"afc51386009929acea1640d9fdcb9d7112550c6c32564130dff83a5c0484c262"},{"type":"dataUrl","file":"Build/ae88010faff86add6e48809278583d14.bin","bytes":12582912,"sha":"ae88010faff86add6e48809278583d1456e67ad9f3b1cc67e910656ef4da53f5"},{"type":"dataUrl","file":"Build/8342fe4344240bdd73f90063de2b42ee.bin","bytes":12582912,"sha":"8342fe4344240bdd73f90063de2b42ee595c9a5be6dea266ed329e56c8fb2be7"},{"type":"dataUrl","file":"Build/7a611f22b466cecea0ae96c81858638a.bin","bytes":12582912,"sha":"7a611f22b466cecea0ae96c81858638a7086d3eb20be41914a083a244e915538"},{"type":"dataUrl","file":"Build/8a6a6f73d64317de153509887b3aca1f.bin","bytes":3320613,"sha":"8a6a6f73d64317de153509887b3aca1f523efd05cb0c2d531afbe42f15ebd3b8"},{"type":"codeUrl","file":"Build/3e2d5991b37b550b0021a8908c8473e0.bin","bytes":12582912,"sha":"3e2d5991b37b550b0021a8908c8473e04f0cd13a486eada573b23b97e18ea8e2"},{"type":"codeUrl","file":"Build/1bee1af27a2dd58a70acd495e9a0716b.bin","bytes":1241634,"sha":"1bee1af27a2dd58a70acd495e9a0716b9d5e3251dbe4d7986b9f843699c6e694"},{"type":"frameworkUrl","file":"Build/59db9253c539b03925c193c8b58fb213.bin","bytes":85388,"sha":"59db9253c539b03925c193c8b58fb213bac21a503b5881caff288079bdc9c51c"}],"expanded":{"dataUrl":476686732,"codeUrl":51147467,"frameworkUrl":367191}}</script>
+<script src="Build/e79b026b94a143ebbb36636db0c150e7.boot.js"></script>
 </body>
 </html>
