@@ -112,6 +112,75 @@ footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-und
 }
 @media (max-width:365px){#actions{gap:6px 9px}#start{min-width:98px;padding:0 12px;font-size:14px;gap:8px}#state{font-size:11px}}
 @media (prefers-reduced-motion:reduce){#downloads a,#start{transition:none}}
+/* Browser checks use a separate canvas. Keep all launch options visible. */
+#graphics{width:min(100%,476px);margin-top:clamp(15px,2.8vh,26px);font-size:13px;line-height:1.35}
+#graphics dl{display:grid;grid-template-columns:1.38fr 1fr 1.1fr;margin:0}
+#graphics dl>div{display:flex;flex-direction:column;justify-content:flex-end}
+#graphics dl>div+div{border-left:1px solid #b7ddd042;padding-left:clamp(12px,1.4vw,22px)}
+#graphics dt{color:#c2d7ce;font-weight:500}
+#graphics small{font-size:11px}
+#graphics dd{margin:3px 0 0;font-weight:700;display:flex;align-items:center;gap:8px}
+#graphics dd:before{content:"";height:8px;width:8px;border-radius:50%;flex:none;background:#adc5c2}
+#graphics [data-tone="ok"]:before{background:#74ddb4}
+#graphics [data-tone="warn"]:before{background:#ffb560}
+#graphics-warning{margin:14px 0 0;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;color:#ffe5ba;background:#372c21f2;border:1px solid #ffbf706b;border-radius:9px;font-size:14px;line-height:1.4}
+#graphics-warning svg{width:18px;flex:none;color:#ffbf70;margin-top:1px}
+@media (max-width:840px),(max-height:550px){
+ #graphics{width:min(100%,422px);font-size:12px}
+}
+@media (max-aspect-ratio:6/5){
+ #cover:after{background:linear-gradient(10deg,#0b2527 3%,#0b2527cf 45%,#0b25276b 73%,transparent)}
+}
+@media (max-width:510px){
+ #downloads{max-width:355px}
+ #graphics{width:min(100%,355px);font-size:12px}
+ #graphics small{display:none}
+ #graphics dl{grid-template-columns:1.43fr 1fr 1fr}
+ #graphics dl>div+div{padding-left:9px}
+ #graphics dd{gap:6px;font-size:12px}
+ #graphics dd:before{height:7px;width:7px}
+ #graphics-warning{font-size:13px}
+}
+@media (max-width:365px){
+ #graphics dl{grid-template-columns:1.12fr 1fr 1fr}
+ #graphics dl>div+div{padding-left:6px}
+ #graphics dd{font-size:11px;gap:4px}
+ #graphics dt{font-size:11px}
+ #graphics dl{column-gap:3px}
+}
+@media (max-height:700px),(max-height:785px) and (max-aspect-ratio:6/5){
+ #cover{overflow-y:auto;padding-block:4vh 14px;justify-content:flex-start}
+ #cover>*{flex-shrink:0}
+ #cover>.eyebrow{margin-top:auto}
+ #cover footer{position:static;margin-top:auto;padding-top:20px;width:100%}
+ #graphics{margin-top:13px}
+ #graphics-warning{margin-top:10px;padding:8px 11px}
+ h1{font-size:clamp(42px,min(10.1vw,12.5vh),90px)}
+}
+
+@media (max-height:580px),(max-height:655px) and (max-aspect-ratio:6/5){
+ #cover{padding-block:2.5vh 10px}
+ #cover footer{padding-top:14px}
+ #cover:after{background:linear-gradient(90deg,#071d20ed,#071d2099 55%,#071d2047)}
+ #graphics-warning{font-size:13px}
+ #actions{min-height:50px}
+ #start:enabled{height:43px;font-size:16px}
+ .eyebrow svg{height:22px}
+}
+@media (max-height:490px){
+ h1{font-size:clamp(35px,min(9vw,11vh),53px);margin-bottom:.16em}
+ #start:enabled{height:35px;font-size:14px}
+ #actions{min-height:40px}
+ #graphics{margin-top:9px}
+ #graphics-warning{margin-top:7px;padding-block:6px}
+}
+@media (max-height:410px){
+ #cover{padding-block:5px}
+ #cover footer{padding-top:7px}
+}
+@media (max-width:365px){
+ #start:enabled{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -131,6 +200,17 @@ footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-und
     <progress id="shader-bar" value="0" aria-labelledby="shader-label"></progress>
     <span id="shader-note">The first launch can take a little longer.</span>
   </div>
+  <section id="graphics" hidden role="status" aria-label="Browser graphics" aria-live="polite">
+    <dl>
+      <div><dt>Hardware acceleration</dt><dd id="acceleration">Checking</dd></div>
+      <div><dt id="gl-label">WebGL 2</dt><dd id="gl-api">Checking</dd></div>
+      <div><dt>WebGPU <small>(optional)</small></dt><dd id="gpu-api">Checking</dd></div>
+    </dl>
+    <p id="graphics-warning" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 1 18h18zM10 8v4m0 2.8v.1"/></svg>
+      <span id="graphics-advice"></span>
+    </p>
+  </section>
   <nav id="downloads" aria-label="Desktop downloads">
     <a href="https://github.com/aeiouaeiou1/JuniperCourtWeb/releases/latest/download/Juniper-Court-Windows-x64.zip" aria-label="Download for Windows 64-bit">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 1h10.2v10.2H1zm11.8 0H23v10.2H12.8zM1 12.8h10.2V23H1zm11.8 0H23V23H12.8z"/></svg>
@@ -163,6 +243,78 @@ footer a{margin-left:auto;color:inherit;text-decoration-color:#ffefce90;text-und
     <button id="storage-refresh" type="button">Check again</button>
   </section>
 </div>
+<script id="graphics-check">
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  function show(id, text, tone = 'neutral') {
+    const field = get(id);
+    field.textContent = text;
+    field.dataset.tone = tone;
+  }
+  function warn(text) {
+    get('graphics-advice').textContent = text;
+    get('graphics-warning').hidden = false;
+  }
+
+  // Report the renderer the game can use. Browsers can mask it for privacy.
+  // Keep the driver string local and never create a context on Unity's canvas.
+  function renderer(gl) {
+    try {
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '';
+      if (/SwiftShader|llvmpipe|softpipe|lavapipe|software (?:renderer|rasterizer)|Microsoft Basic Render Driver|\bWARP\b/i.test(name))
+        return 'Disabled';
+      if (/NVIDIA|GeForce|Radeon|\bAMD\b|\bIntel\b|Apple (?:GPU|[AM]\d+)|Adreno|Mali-|PowerVR|Xclipse/i.test(name))
+        return 'Enabled';
+    } catch { /* Renderer details are optional. */ }
+    return 'Unknown';
+  }
+
+  function checkGL() {
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 1;
+    function context(version) {
+      try { return probe.getContext(version); }
+      catch { return null; }
+    }
+    const gl2 = context('webgl2');
+    const gl = gl2 || context('webgl');
+    const acceleration = gl ? renderer(gl) : 'Unavailable';
+    try { gl?.getExtension('WEBGL_lose_context')?.loseContext(); }
+    catch { /* A lost context needs no cleanup. */ }
+    if (gl && !gl2) get('gl-label').textContent = 'WebGL';
+    show('gl-api', gl2 ? 'Supported' : gl ? '1 only' : 'Unsupported', gl2 ? 'ok' : 'warn');
+    const off = acceleration === 'Disabled';
+    show('acceleration', acceleration, off || !gl ? 'warn' : acceleration === 'Enabled' ? 'ok' : 'neutral');
+    if (!gl2) {
+      warn('This game needs WebGL 2. Turn on graphics acceleration in your browser and restart it, or use a desktop download.');
+    } else if (off) {
+      warn('The game may run slowly. Turn on graphics acceleration in your browser settings, then restart it.');
+    }
+  }
+
+  // The current player uses WebGL 2. Optional WebGPU discovery never delays Play.
+  async function checkGPU() {
+    let timer;
+    try {
+      if (!navigator.gpu?.requestAdapter) return show('gpu-api', 'Unsupported');
+      const timeout = new Promise(resolve => { timer = setTimeout(() => resolve('timeout'), 3000); });
+      const adapter = await Promise.race([navigator.gpu.requestAdapter(), timeout]);
+      if (adapter === 'timeout') show('gpu-api', 'Unknown');
+      else if (adapter) show('gpu-api', 'Supported', 'ok');
+      else show('gpu-api', 'Unavailable');
+    } catch {
+      show('gpu-api', 'Unavailable');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  checkGL();
+  get('graphics').hidden = false;
+  checkGPU();
+})();
+</script>
 <script type="application/json" id="release">{"loader":"Build/6b4e769fa7158bbf702db50f4cc76814.loader.js","integrity":"sha256-a052n6cVi79wLbUPTMdoFKJQOuOOSmm/5qMSlVA73ug=","unity":{"productName":"Juniper Court","companyName":"Juniper Court","productVersion":"1.0"},"files":[{"type":"dataUrl","file":"Build/83b4e18a594c800747a19f56edaac93b.bin","bytes":12582912,"sha":"83b4e18a594c800747a19f56edaac93be1573d640f4963a8184605e70a8c488d"},{"type":"dataUrl","file":"Build/ebd559967582d3db33e57bbc6f2e7c05.bin","bytes":12582912,"sha":"ebd559967582d3db33e57bbc6f2e7c05cda6e8b16655fd8614c5d95f9204ec4e"},{"type":"dataUrl","file":"Build/a356c7693b2ce06e5f191bbe0bea03d2.bin","bytes":12582912,"sha":"a356c7693b2ce06e5f191bbe0bea03d2c85e6e9e9da0f158bc333123a72fc0fd"},{"type":"dataUrl","file":"Build/a7757f7f83aabc39052b016be2e0360f.bin","bytes":12582912,"sha":"a7757f7f83aabc39052b016be2e0360fe33b9dd4266f87cb93a0898fa68fe278"},{"type":"dataUrl","file":"Build/1e2d58b1e19f2719fc1bbf7bee4481e5.bin","bytes":12582912,"sha":"1e2d58b1e19f2719fc1bbf7bee4481e5b6e40ea4b2782b15592a7eb23311c9bd"},{"type":"dataUrl","file":"Build/720e4ec4c9b8d683924b20d05bf95974.bin","bytes":12582912,"sha":"720e4ec4c9b8d683924b20d05bf95974fe52da28a1fd614d77e263f7d40cb6f4"},{"type":"dataUrl","file":"Build/fd6486d6ef61e34278a8a7ed93804e6d.bin","bytes":12582912,"sha":"fd6486d6ef61e34278a8a7ed93804e6df9fb6fe35c88cb56139360c83848ca5c"},{"type":"dataUrl","file":"Build/da9eac45259adfd4bf8f76c6076ec20a.bin","bytes":12582912,"sha":"da9eac45259adfd4bf8f76c6076ec20a4be36e521d16306b4be27e4838e824a5"},{"type":"dataUrl","file":"Build/3f7bcfbfdaffbe1a8ee22a1182bf5260.bin","bytes":12582912,"sha":"3f7bcfbfdaffbe1a8ee22a1182bf526057b1df9ace62e506266eb673dc900881"},{"type":"dataUrl","file":"Build/8f1a9ee23c8f41fa23f01b116b534071.bin","bytes":12582912,"sha":"8f1a9ee23c8f41fa23f01b116b534071949d2c250577c5525fb10be2dd157a48"},{"type":"dataUrl","file":"Build/33eaff7ca09a2f8452dffaee5116972b.bin","bytes":12582912,"sha":"33eaff7ca09a2f8452dffaee5116972b17b5e167f5ee9d45ce60e54f4364293f"},{"type":"dataUrl","file":"Build/776adafd7dd67de18dbee128207ef71e.bin","bytes":12582912,"sha":"776adafd7dd67de18dbee128207ef71e99f5bc35495257e8731f8103f84ca513"},{"type":"dataUrl","file":"Build/2eff2a66ab19a7158b8099ec3dc0bcde.bin","bytes":12582912,"sha":"2eff2a66ab19a7158b8099ec3dc0bcded1230c1b808ac41e7cfcf55a569791c5"},{"type":"dataUrl","file":"Build/66e3b3761ac15df673deef0d37c70360.bin","bytes":12582912,"sha":"66e3b3761ac15df673deef0d37c7036037a80a6cb02c435b1cd4d10b76f7b842"},{"type":"dataUrl","file":"Build/7ba913653cd7ee80f6b4c75700c9a224.bin","bytes":12582912,"sha":"7ba913653cd7ee80f6b4c75700c9a22441a340ec3deb96bfe6078496c7f2d4b2"},{"type":"dataUrl","file":"Build/1aa3b41ea2a20881783f73e0b7da8a2f.bin","bytes":12582912,"sha":"1aa3b41ea2a20881783f73e0b7da8a2fa499d66ab3f50015a7828efa615c9f38"},{"type":"dataUrl","file":"Build/5ee7ceed806c96ab1d5ed9b330b63774.bin","bytes":12582912,"sha":"5ee7ceed806c96ab1d5ed9b330b63774626072672954fee01373323353accabc"},{"type":"dataUrl","file":"Build/d284a951003aa28223492e479ba3f479.bin","bytes":12582912,"sha":"d284a951003aa28223492e479ba3f4792fac254cf9f11d4ad16912e961575cfc"},{"type":"dataUrl","file":"Build/cf4bf901b578c24ece71659ad63a432f.bin","bytes":12582912,"sha":"cf4bf901b578c24ece71659ad63a432f0d105cd9ccff04e937660c9e8ca534b9"},{"type":"dataUrl","file":"Build/3127ba492e0e2752969f4a2c376f2987.bin","bytes":12582912,"sha":"3127ba492e0e2752969f4a2c376f2987ea3caffcc16f49c8510549c299cb51bc"},{"type":"dataUrl","file":"Build/eb7239e76088baccba1e0aefba2d7990.bin","bytes":12582912,"sha":"eb7239e76088baccba1e0aefba2d799007109e6be5c2863ace11e6c3ff0c4038"},{"type":"dataUrl","file":"Build/ef8d40ef2e0183f1143e0622318fb69f.bin","bytes":12582912,"sha":"ef8d40ef2e0183f1143e0622318fb69f6f81b5d49637823e0456773730a0e06e"},{"type":"dataUrl","file":"Build/ead0830fdd11d15e20ed8e2f4dc49c5b.bin","bytes":12582912,"sha":"ead0830fdd11d15e20ed8e2f4dc49c5b3a3b68de8bd8761db5c49c0da744f62a"},{"type":"dataUrl","file":"Build/a9e16c2b4c8db7db62a1dbcc2fed8902.bin","bytes":12582912,"sha":"a9e16c2b4c8db7db62a1dbcc2fed8902b0543c74e6b4ef9535a7680816b46028"},{"type":"dataUrl","file":"Build/4e5c681836be17c889e1654e758fbcd6.bin","bytes":12582912,"sha":"4e5c681836be17c889e1654e758fbcd62f6a87dbc1201e57b71221b28ed90dc1"},{"type":"dataUrl","file":"Build/f6bf98ed62270420357901173d3aff98.bin","bytes":12582912,"sha":"f6bf98ed62270420357901173d3aff98c87aa9428e058c78927a6e8cc6a11546"},{"type":"dataUrl","file":"Build/ddd042fc0387b5e1d89be2f96c09189e.bin","bytes":12582912,"sha":"ddd042fc0387b5e1d89be2f96c09189e4104ae3583d999cc8ace866b79bc735d"},{"type":"dataUrl","file":"Build/31ba235f09a62855923082e0b0147b75.bin","bytes":12582912,"sha":"31ba235f09a62855923082e0b0147b75eb0b38952042195b3e9a9a7b601d002a"},{"type":"dataUrl","file":"Build/5bb7d5ad8ef21740178db91c81706af7.bin","bytes":11816976,"sha":"5bb7d5ad8ef21740178db91c81706af71563d58bce40911f20012cc8d2940916"},{"type":"codeUrl","file":"Build/66237ce5e54273e1ff89c079510a1144.bin","bytes":12582912,"sha":"66237ce5e54273e1ff89c079510a114478c3a1559b9e5715df78fbde17ea2cf2"},{"type":"codeUrl","file":"Build/4204398b9ea848af52a683b37aa38fa7.bin","bytes":909285,"sha":"4204398b9ea848af52a683b37aa38fa7c35865dfe35273f8b6646bf601d61fb3"},{"type":"frameworkUrl","file":"Build/5e7d2ba1683f81e9fe5d635c84e6d1e0.bin","bytes":85246,"sha":"5e7d2ba1683f81e9fe5d635c84e6d1e0930291ec3acfc273b86c2b62ef64fa41"}],"expanded":{"dataUrl":423907966,"codeUrl":50123752,"frameworkUrl":366662}}</script>
 <script src="Build/bf6aaaadeb0bebab76844a13d7e61afb.boot.js"></script>
 </body>
