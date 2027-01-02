@@ -3,6 +3,7 @@ const build=JSON.parse(document.getElementById('release').textContent);
 const byId=id=>document.getElementById(id);
 const canvas=byId('park'), start=byId('start'), state=byId('state');
 const bar=byId('progress'), stage=byId('stage'), full=byId('full');
+const startGpu=byId('start-gpu');
 const hint=byId('hint'), title=byId('start-label');
 const actions=byId('actions'), shaders=byId('shaders'), shaderBar=byId('shader-bar');
 let player=null, active=false, failed=false;
@@ -63,6 +64,13 @@ canvas.juniperShaders=(done,total)=>{
   shaders.hidden=false;
   shaderBar.max=total;
   shaderBar.value=done;
+  // WebGPU reports world setup and first frame. WebGL counts shader variants.
+  if(total===2 && selectedRenderer==='webgpu'){
+    byId('shader-count').textContent='';
+    byId('shader-label').textContent=done===0?'Preparing the world':done===1?'Rendering the first frame':'Ready';
+    byId('shader-note').textContent='Starting Juniper Court with WebGPU…';
+    return;
+  }
   byId('shader-count').textContent=done+' / '+total;
   if(done===total){
     byId('shader-label').textContent='Shaders ready';
@@ -194,10 +202,14 @@ function checkBrowser(){
   if(!window.WebAssembly || !document.createElement('canvas').getContext('webgl2'))
     throw Error('Use a desktop browser with WebGL 2 and hardware acceleration enabled.');
 }
-async function play(){
+let selectedRenderer='webgl2';
+async function play(renderer='webgl2'){
   if(failed){location.reload();return;}
   if(active)return;
+  selectedRenderer=renderer;
   active=true;
+  startGpu.hidden=true;
+  startGpu.disabled=true;
   start.disabled=true;
   document.body.classList.add('busy');
   bar.hidden=false;
@@ -208,6 +220,7 @@ async function play(){
     if(failed)return;
     const config={
       ...build.unity,
+      juniperRenderer:renderer,
       juniperFiles:new Map(),
       streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,
       devicePixelRatio:Math.min(1,window.devicePixelRatio || 1),
@@ -291,7 +304,8 @@ function focusPlay(event){
   const audio=player.Module?.WEBAudio?.audioContext;
   if(audio && audio.state==='suspended')audio.resume().catch(()=>{});
 }
-start.addEventListener('click',play);
+start.addEventListener('click',()=>play('webgl2'));
+startGpu.addEventListener('click',()=>play('webgpu'));
 canvas.addEventListener('touchstart',()=>{usingTouch=true;},{capture:true,passive:true});
 canvas.addEventListener('pointerdown',focusPlay);
 canvas.addEventListener('contextmenu',event=>event.preventDefault());
